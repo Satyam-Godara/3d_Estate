@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURELIA ESTATES — The Sovereign Penthouse | 880 Mercer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div id="preloader" class="preloader" aria-hidden="false">
+    <div class="preloader-inner">
+      <span class="preloader-brand">AURELIA ESTATES</span>
+      <p class="preloader-sub">Preparing 3D Architectural Experience</p>
+      <div class="preloader-bar-track">
+        <div id="preloader-bar" class="preloader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed 3D WebGL Canvas -->
+  <canvas id="webgl-canvas" aria-label="Interactive 3D view of The Sovereign Penthouse"></canvas>
+
+  <!-- Subtle Cinematic Vignette -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- 3D Projected Hotspots Layer -->
+  <div id="hotspots-layer" class="hotspots-layer" aria-label="Interactive architectural highlights"></div>
+
+  <!-- Top Navigation & Controls HUD -->
+  <header class="hud-header">
+    <a href="#chapter-aerial" class="brand-lockup" data-scroll-to="#chapter-aerial">
+      <span class="brand-mark">AURELIA</span>
+      <span class="brand-divider"></span>
+      <span class="brand-sub">880 MERCER · PH</span>
+    </a>
+
+    <nav class="chapter-nav" aria-label="Tour chapters">
+      <button class="nav-pill is-active" data-target="#chapter-aerial">01 Aerial</button>
+      <button class="nav-pill" data-target="#chapter-facade">02 Facade</button>
+      <button class="nav-pill" data-target="#chapter-balcony">03 Balcony POV</button>
+      <button class="nav-pill" data-target="#chapter-interior">04 Interior</button>
+    </nav>
+
+    <div class="hud-actions">
+      <!-- Lighting Mode Switcher -->
+      <div class="lighting-switcher" role="group" aria-label="Time of day lighting">
+        <button class="light-btn is-active" data-light="day" title="Daylight">Day</button>
+        <button class="light-btn" data-light="golden" title="Golden Hour">Golden</button>
+        <button class="light-btn" data-light="night" title="Night Skyline">Night</button>
+      </div>
+
+      <!-- Free Orbit / Explore Toggle -->
+      <button id="explore-toggle" class="btn-glass" type="button" aria-pressed="false">
+        <span class="pulse-dot"></span>
+        <span id="explore-label">Explore 360°</span>
+      </button>
+
+      <!-- Private Viewing CTA -->
+      <button id="open-inquiry" class="btn-primary" type="button">Private Viewing</button>
+    </div>
+  </header>
+
+  <!-- Right Vertical Scroll Progress Rail -->
+  <aside class="progress-rail" aria-label="Scroll progress">
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+    <span id="progress-chapter-code" class="progress-code">01 / 04</span>
+  </aside>
+
+  <!-- Explore Mode Helper Banner -->
+  <div id="explore-banner" class="explore-banner" hidden>
+    <span><strong>Free Explore Active</strong> — Drag to orbit · Scroll to zoom · Right-drag to pan</span>
+    <button id="exit-explore" class="btn-exit-explore" type="button">Return to Guided Tour</button>
+  </div>
+
+  <!-- Hotspot Spec Drawer -->
+  <aside id="hotspot-card" class="hotspot-card" aria-live="polite" hidden>
+    <button id="hotspot-close" class="hotspot-close" type="button" aria-label="Close specification">&times;</button>
+    <span id="hotspot-tag" class="hotspot-tag">ARCHITECTURAL SPEC</span>
+    <h3 id="hotspot-title" class="hotspot-title"></h3>
+    <p id="hotspot-desc" class="hotspot-desc"></p>
+    <dl id="hotspot-metrics" class="hotspot-metrics"></dl>
+  </aside>
+
+  <!-- Scroll Choreography Story Chapters -->
+  <main id="scroll-container" class="scroll-container">
+    <!-- Chapter 1: Aerial / Height View -->
+    <section id="chapter-aerial" class="chapter chapter-aerial" data-chapter="0">
+      <div class="chapter-content">
+        <div class="eyebrow">SKYLINE CROWN · 72ND FLOOR</div>
+        <h1 class="hero-title">The Sovereign<br /><em>Penthouse</em></h1>
+        <p class="hero-lead">
+          Commanding 360-degree views above Midtown Manhattan. A private architectural sanctuary suspended in glass, travertine, and sky.
+        </p>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-val">$18.5M</span>
+            <span class="stat-lbl">Offering Price</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">6,420</span>
+            <span class="stat-lbl">Interior Sq Ft</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">1,850</span>
+            <span class="stat-lbl">Sky Terrace Sq Ft</span>
+          </div>
+          <div class="stat">
+            <span class="stat-val">4 BD · 5.5 BA</span>
+            <span class="stat-lbl">Residence Layout</span>
+          </div>
+        </div>
+        <div class="scroll-cue">
+          <span>Scroll to descend into the residence</span>
+          <span class="scroll-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Facade & Architectural Descent -->
+    <section id="chapter-facade" class="chapter chapter-right" data-chapter="1">
+      <div class="chapter-card">
+        <div class="eyebrow">02 · ARCHITECTURAL ENVELOPE</div>
+        <h2>Cantilevered Glass &amp; Travertine</h2>
+        <p>
+          Low-iron floor-to-ceiling curtain walls framed in dark anodized bronze dissolve the boundary between sky and living space.
+        </p>
+        <ul class="spec-list">
+          <li><strong>14 ft</strong> Clear ceiling height throughout</li>
+          <li><strong>Triple-glazed</strong> Acoustic &amp; UV-filtered glass</li>
+          <li><strong>Private</strong> Keyed-elevator vestibule</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Balcony POV -->
+    <section id="chapter-balcony" class="chapter chapter-left" data-chapter="2">
+      <div class="chapter-card">
+        <div class="eyebrow">03 · BALCONY POINT OF VIEW</div>
+        <h2>The Wrap-Around Sky Terrace</h2>
+        <p>
+          Step onto honed Roman travertine overlooking the city crown. Featuring a heated infinity-edge plunge pool, sunken fire lounge, and frameless glass balustrades.
+        </p>
+        <div class="card-actions">
+          <button class="btn-inline-explore" data-explore-here type="button">Look Around Terrace 360°</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Interior Sanctuary -->
+    <section id="chapter-interior" class="chapter chapter-bottom" data-chapter="3">
+      <div class="chapter-card chapter-card-wide">
+        <div class="chapter-card-grid">
+          <div>
+            <div class="eyebrow">04 · INTERIOR SANCTUARY</div>
+            <h2>The Great Room &amp; Chef's Gallery</h2>
+            <p>
+              Glide past motorized pocket doors into European herringbone oak, a monolithic Calacatta marble waterfall island, and a floating sculptural hearth.
+            </p>
+          </div>
+          <div class="interior-cta-group">
+            <button class="btn-inline-explore" data-explore-here type="button">Explore Interior 360°</button>
+            <button id="open-inquiry-bottom" class="btn-primary" type="button">Schedule Private Tour</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Private Viewing Modal Dialog -->
+  <dialog id="inquiry-dialog" class="inquiry-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-panel">
+      <button id="dialog-close" class="hotspot-close" type="button" aria-label="Close modal">&times;</button>
+      <div class="eyebrow">AURELIA PRIVATE CLIENT OFFICE</div>
+      <h2 id="dialog-title" class="dialog-title">Request a Private Viewing</h2>
+      <p class="dialog-sub">880 Mercer · The Sovereign Penthouse · $18,500,000</p>
+
+      <form id="inquiry-form" class="inquiry-form">
+        <label class="field">
+          <span>Full Name</span>
+          <input type="text" name="name" required placeholder="Elena Vance" />
+        </label>
+        <label class="field">
+          <span>Email Address</span>
+          <input type="email" name="email" required placeholder="elena@familyoffice.com" />
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Preferred Lighting</span>
+            <select name="slot">
+              <option value="Daylight">Daylight (11:00 AM)</option>
+              <option value="Golden Hour" selected>Golden Hour (5:30 PM)</option>
+              <option value="Night">Evening Skyline (8:00 PM)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Tour Format</span>
+            <select name="format">
+              <option value="In-Person">In-Person Private Showing</option>
+              <option value="Live Virtual">Live Broker Walkthrough</option>
+            </select>
+          </label>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Confirm Private Request</button>
+      </form>
+
+      <div id="inquiry-success" class="inquiry-success" hidden>
+        <div class="success-icon">✓</div>
+        <h3>Private Viewing Reserved</h3>
+        <p>Senior Managing Partner Julian Mercer will contact you within 2 hours with helicopter &amp; private elevator access details.</p>
+        <button id="dialog-done" class="btn-glass" type="button">Return to Residence</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
